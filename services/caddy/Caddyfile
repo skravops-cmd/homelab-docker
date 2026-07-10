@@ -1,0 +1,3 @@
+http://home.skravops-cmd.space {
+    reverse_proxy homepage:3000
+}

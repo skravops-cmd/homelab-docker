@@ -4,3 +4,4 @@ volumes/*
 backups/*
 *.db
 *.sqlite
+services/homepage/logs/

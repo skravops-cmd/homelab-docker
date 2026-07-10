@@ -1,5 +1,36 @@
 services:
 
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+
+    command:
+      - tunnel
+      - --no-autoupdate
+      - run
+
+    env_file:
+      - ../../secrets/cloudflare.env
+
+    networks:
+      - frontend
+
+
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+
+    volumes:
+      - ../../services/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+
+    networks:
+      - frontend
+
+
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
@@ -8,14 +39,11 @@ services:
     env_file:
       - ../../.env
 
-    ports:
-      - "3000:3000"
-
     volumes:
       - ../../services/homepage:/app/config
 
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=192.168.43.67:3000
+      - HOMEPAGE_ALLOWED_HOSTS=192.168.43.67:3000,home.skravops-cmd.space
       - TZ=${TZ}
 
     networks:
@@ -23,5 +51,12 @@ services:
 
 
 networks:
+
   frontend:
     external: true
+
+
+volumes:
+
+  caddy_data:
+  caddy_config:
