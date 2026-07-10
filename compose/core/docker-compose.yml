@@ -1,0 +1,27 @@
+services:
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+
+    env_file:
+      - ../../.env
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ../../services/homepage:/app/config
+
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=192.168.43.67:3000
+      - TZ=${TZ}
+
+    networks:
+      - frontend
+
+
+networks:
+  frontend:
+    external: true

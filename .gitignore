@@ -1,0 +1,6 @@
+.env
+secrets/*
+volumes/*
+backups/*
+*.db
+*.sqlite
